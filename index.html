@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Echoes of the Attic</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Canvas game: ukurannya diatur otomatis oleh main.js agar memenuhi layar -->
+  <canvas id="gameCanvas" width="800" height="600"></canvas>
+
+  <!-- HUD: level, tujuan, serpihan pesan, catatan petunjuk -->
+  <aside id="hud" class="hud hidden">
+    <div id="hudLevel" class="hud-level"></div>
+    <div id="hudGoal" class="hud-goal"></div>
+    <div class="hud-label">Serpihan pesan</div>
+    <div id="hudShards" class="hud-shards"></div>
+    <div class="hud-label">Catatan</div>
+    <ul id="hudNotes" class="hud-notes"></ul>
+  </aside>
+
+  <!-- Tombol kecil saat bermain -->
+  <div id="topButtons" class="top-buttons hidden">
+    <button id="menuBtn" class="mini-btn" title="Menu (P)">☰ Menu</button>
+    <button id="fsMiniBtn" class="mini-btn" title="Layar penuh">⛶</button>
+  </div>
+
+  <!-- Kotak dialog cerita di bagian bawah layar -->
+  <section id="dialogBox" class="dialog-box hidden" aria-live="polite">
+    <h2 id="dialogTitle" class="dialog-title"></h2>
+    <p id="dialogText" class="dialog-text"></p>
+    <span id="dialogHint" class="dialog-hint"></span>
+  </section>
+
+  <!-- Kartu judul level -->
+  <div id="levelCard" class="level-card">
+    <p id="cardNum" class="card-num"></p>
+    <h2 id="cardTitle" class="card-title"></h2>
+    <p id="cardSub" class="card-sub"></p>
+  </div>
+
+  <!-- Overlay teka-teki -->
+  <div id="puzzleOverlay" class="puzzle-overlay hidden">
+    <div class="puzzle-panel">
+      <header class="puzzle-header">
+        <h2 id="puzzleTitle"></h2>
+        <button id="puzzleClose" class="puzzle-close" title="Tutup (Esc)">✕</button>
+      </header>
+      <p id="puzzleDesc" class="puzzle-desc"></p>
+      <div id="puzzleBody" class="puzzle-body"></div>
+      <p id="puzzleMsg" class="puzzle-msg"></p>
+    </div>
+  </div>
+
+  <!-- Transisi antar level -->
+  <div id="fade" class="fade"></div>
+
+  <!-- Layar loading (latar game di belakangnya di-blur) -->
+  <div id="loadingScreen" class="overlay loading-screen">
+    <div class="loading-box">
+      <h1 class="loading-title">Echoes <span>of the Attic</span></h1>
+      <div class="loading-bar"><div id="loadingBar" class="loading-fill"></div></div>
+      <p class="loading-info"><span id="loadingText">Memuat...</span> <b id="loadingPct">0%</b></p>
+    </div>
+  </div>
+
+  <!-- Menu utama / jeda (latar game di belakangnya di-blur) -->
+  <div id="startScreen" class="overlay start-screen hidden">
+    <div class="start-content">
+      <p class="start-subtitle">Sepuluh ruang · sepuluh teka-teki · satu pesan</p>
+      <h1 class="start-title">Echoes<br /><span>of the Attic</span></h1>
+
+      <nav class="menu">
+        <button id="startBtn" class="menu-btn primary">Mulai Game</button>
+        <button id="restartBtn" class="menu-btn hidden">Ulang Level Ini</button>
+        <button id="levelBtn" class="menu-btn">Pilih Level</button>
+        <button id="howBtn" class="menu-btn">Cara Bermain</button>
+        <button id="fsBtn" class="menu-btn">Layar Penuh</button>
+      </nav>
+
+      <div id="levelPanel" class="panel hidden">
+        <div id="levelList" class="level-list"></div>
+      </div>
+
+      <div id="howPanel" class="panel how-panel hidden">
+        <p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> &nbsp;Bergerak</p>
+        <p><kbd>E</kbd> &nbsp;Periksa benda / buka teka-teki / lanjut teks</p>
+        <p><kbd>P</kbd> &nbsp;Menu &nbsp; <kbd>Esc</kbd> &nbsp;Tutup teka-teki</p>
+        <p class="how-goal">Jelajahi ruangan, kumpulkan petunjuk di Catatan, pecahkan teka-teki, lalu keluar lewat pintu. Kumpulkan 10 serpihan huruf untuk pesan terakhir.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Layar ending -->
+  <div id="endScreen" class="overlay end-screen hidden">
+    <div class="start-content">
+      <p class="start-subtitle">Tamat</p>
+      <h1 class="start-title end-word">KEMBALI<span>LAH</span></h1>
+      <p class="end-text">
+        Gerbang terakhir terbuka, dan di baliknya bukan ruangan baru, melainkan kamar masa kecilmu.
+        Aroma kue Nenek, dentingan kotak musik, suara Kakek yang menyebut namamu.
+        Loteng itu tak pernah menyimpan benda-benda tua. Ia menyimpan alasan untuk pulang.
+      </p>
+      <nav class="menu">
+        <button id="endBtn" class="menu-btn primary">Kembali ke Menu</button>
+      </nav>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
